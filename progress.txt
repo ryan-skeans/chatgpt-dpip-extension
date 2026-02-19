@@ -14,7 +14,7 @@
 
 ## SPRINT 1 — Foundation
 [x] T1: Scaffold Vite + Svelte 5 project
-[ ] T2: Configure multi-entry `vite.config.ts`
+[x] T2: Configure multi-entry `vite.config.ts`
 [ ] T3: Write `manifest.json` (Manifest V3)
 [ ] T4: Background service worker (port hub)
 
@@ -40,3 +40,4 @@
 # ----------------------------------
 # 2026-02-18: Project initialized. Plan awaiting user approval.
 # 2026-02-18: T1 completed. Scaffolded Vite + Svelte 5 project.
+# 2026-02-18: T2 completed. Configured multi-entry Vite build with sourcemaps & aliases.
