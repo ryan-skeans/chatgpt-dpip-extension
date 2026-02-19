@@ -21,7 +21,7 @@
 ## SPRINT 2 — Content Script (Server)
 [x] T5: MutationObserver engine + debounce
 [x] T6: React bridge (textarea value injection)
-[ ] T7: CSS variable scraper
+[x] T7: CSS variable scraper
 [ ] T8: DPiP window launcher
 
 ## SPRINT 3 — PiP Window (Client)
@@ -46,3 +46,4 @@
 # 2026-02-18: T5 completed. Implemented MutationObserver to scrape chat messages and debounce updates.
 
 # 2026-02-18: T6 completed. Implemented React bridge for textarea value injection.
+# 2026-02-18: T7 completed. Implemented CSS variable scraper using computedStyleMap and added theme change observer.

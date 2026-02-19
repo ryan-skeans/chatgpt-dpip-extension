@@ -117,6 +117,36 @@ function scrapeChat() {
     return messages;
 }
 
+function scrapeTheme() {
+    const theme: Record<string, string> = {};
+    try {
+        // Modern Chrome API to get all computed styles including custom properties
+        // @ts-ignore - computedStyleMap might not be in generic TS types yet
+        if (document.documentElement.computedStyleMap) {
+            // @ts-ignore
+            const styles = document.documentElement.computedStyleMap();
+            for (const [prop, val] of styles) {
+                if (prop.startsWith('--')) {
+                    // val is a CSSStyleValue, we need the string
+                    theme[prop] = val.toString().trim();
+                }
+            }
+        } else {
+            // Fallback for older environments (unlikely in MV3 Chrome)
+            // We would have to traverse styleSheets or use a predefined list.
+            // For now, let's just grab a few common ones manually if API fails.
+            const style = getComputedStyle(document.documentElement);
+            const commonVars = ['--text-primary', '--surface-primary', '--main-surface-primary', '--bg-primary'];
+            commonVars.forEach(v => {
+                theme[v] = style.getPropertyValue(v).trim();
+            });
+        }
+    } catch (e) {
+        console.warn('[Chat Island] Theme scraping failed:', e);
+    }
+    return theme;
+}
+
 // --- Debouncer ---
 function debounce(func: Function, wait: number) {
     let timeout: any;
@@ -131,12 +161,14 @@ const triggerUpdate = debounce(() => {
     if (!port) return;
 
     const messages = scrapeChat();
+    const theme = scrapeTheme();
 
     // Payload
     const payload = {
         type: 'CHAT_DATA',
         timestamp: Date.now(),
-        messages: messages
+        messages: messages,
+        theme: theme
     };
 
     try {
@@ -150,17 +182,27 @@ const triggerUpdate = debounce(() => {
 
 // --- Observation ---
 function startObservation() {
-    // We prefer to observe the main chat container to reduce noise
-    // but we fall back to body if main isn't ready.
-    const target = document.querySelector('main') || document.body;
-
-    console.log('[Chat Island] Starting observer on:', target.tagName);
+    // 1. Chat Content Observer
+    const chatTarget = document.querySelector('main') || document.body;
+    console.log('[Chat Island] Starting chat observer on:', chatTarget.tagName);
 
     observer = new MutationObserver((mutations) => {
         triggerUpdate();
     });
 
-    observer.observe(target, MUTATION_CONFIG);
+    observer.observe(chatTarget, MUTATION_CONFIG);
+
+    // 2. Theme Observer
+    // ChatGPT usually toggles class="dark" on <html> or <body>
+    const themeObserver = new MutationObserver((mutations) => {
+        console.log('[Chat Island] Theme change helper detected.');
+        triggerUpdate();
+    });
+
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
 }
 
 // --- Initialization ---
