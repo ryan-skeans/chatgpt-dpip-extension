@@ -1,0 +1,47 @@
+{
+    "manifest_version": 3,
+    "name": "Chat Island",
+    "version": "1.0.0",
+    "description": "Document Picture-in-Picture for ChatGPT",
+    "permissions": [
+        "storage",
+        "activeTab",
+        "scripting"
+    ],
+    "host_permissions": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+    ],
+    "background": {
+        "service_worker": "background.js",
+        "type": "module"
+    },
+    "action": {
+        "default_title": "Open Chat Island"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://chatgpt.com/*",
+                "https://chat.openai.com/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_end"
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "pip.html",
+                "pip.js",
+                "assets/*"
+            ],
+            "matches": [
+                "https://chatgpt.com/*",
+                "https://chat.openai.com/*"
+            ]
+        }
+    ]
+}
