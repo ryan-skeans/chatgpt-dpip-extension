@@ -20,7 +20,7 @@
 
 ## SPRINT 2 — Content Script (Server)
 [x] T5: MutationObserver engine + debounce
-[ ] T6: React bridge (textarea value injection)
+[x] T6: React bridge (textarea value injection)
 [ ] T7: CSS variable scraper
 [ ] T8: DPiP window launcher
 
@@ -45,3 +45,4 @@
 # 2026-02-18: T4 completed. Implemented background service worker for port relay.
 # 2026-02-18: T5 completed. Implemented MutationObserver to scrape chat messages and debounce updates.
 
+# 2026-02-18: T6 completed. Implemented React bridge for textarea value injection.

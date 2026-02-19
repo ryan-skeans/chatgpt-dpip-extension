@@ -15,7 +15,6 @@ const MUTATION_CONFIG = {
 // --- State ---
 let port: chrome.runtime.Port | null = null;
 let observer: MutationObserver | null = null;
-let lastMessageCount = 0;
 
 // --- Port Connection ---
 function connectToBackground() {
@@ -30,9 +29,12 @@ function connectToBackground() {
 
         port.onMessage.addListener((msg: any) => {
             console.log('[Chat Island] Received:', msg);
-            // Handle requests from PiP (e.g. requesting initial state)
+            // Handle requests from PiP
             if (msg.type === 'PIP_STATUS' && msg.status === 'OPEN') {
                 triggerUpdate(); // Force send current state
+            }
+            else if (msg.type === 'INJECT_TEXT' && msg.text) {
+                injectMessage(msg.text);
             }
         });
 
@@ -43,6 +45,47 @@ function connectToBackground() {
     }
 }
 
+// --- React Bridge (Input Injection) ---
+function injectMessage(text: string) {
+    const textarea = document.querySelector('#prompt-textarea') as HTMLTextAreaElement;
+    if (!textarea) {
+        console.warn('[Chat Island] Textarea #prompt-textarea not found. Cannot inject message.');
+        return;
+    }
+
+    // React Setter Bypass
+    // React overrides the native value setter, so we must call the original one from the prototype
+    // to ensure React detects the change and updates the component state.
+    const nativeTextAreaValueSetter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value")?.set;
+
+    if (nativeTextAreaValueSetter) {
+        nativeTextAreaValueSetter.call(textarea, text);
+    } else {
+        // Fallback for non-React pages or if descriptor is missing
+        textarea.value = text;
+    }
+
+    // Trigger React's change listener
+    const inputEvent = new Event('input', { bubbles: true });
+    textarea.dispatchEvent(inputEvent);
+
+    // Simulate Enter key to submit
+    // We defer slightly to ensure the React state has propagated
+    setTimeout(() => {
+        const enterEvent = new KeyboardEvent('keydown', {
+            bubbles: true,
+            cancelable: true,
+            key: 'Enter',
+            code: 'Enter',
+            keyCode: 13,
+            shiftKey: false,
+            ctrlKey: false,
+            metaKey: false
+        });
+        textarea.dispatchEvent(enterEvent);
+    }, 50); // 50ms delay usually sufficient for React state propagation
+}
+
 // --- Scraper Engine ---
 function scrapeChat() {
     // Strategy: Look for data-message-author-role attributes
@@ -50,21 +93,15 @@ function scrapeChat() {
     const messageNodes = document.querySelectorAll('[data-message-author-role]');
 
     if (messageNodes.length === 0) {
-        // Fallback or loading state
         return [];
     }
 
     const messages = Array.from(messageNodes).map((node, index) => {
-        // We capture the HTML to preserve formatting (code blocks, bold, etc.)
-        // In the PiP, we will need to sanitize this before rendering.
-        // We only take the inner content responsible for the message text.
-
         // Structure is usually: 
         // div[data-message-author-role]
         //   > .relative > ... > .markdown (for assistant) or valid text container
 
         // For simplicity in v1, we grab the innerHTML of the node.
-        // T16 (Optimization) can refine this selector to reduce noise.
         const role = node.getAttribute('data-message-author-role');
         const htmlContent = node.innerHTML;
         const textContent = node.textContent || '';
@@ -94,9 +131,6 @@ const triggerUpdate = debounce(() => {
     if (!port) return;
 
     const messages = scrapeChat();
-    // Optimization: check if meaningful change occurred? 
-    // For now, simple length check or always send for streaming updates.
-    // Since streaming changes the content of the last message, we must send even if length is same.
 
     // Payload
     const payload = {
@@ -113,24 +147,20 @@ const triggerUpdate = debounce(() => {
 
 }, DEBOUNCE_MS);
 
+
 // --- Observation ---
 function startObservation() {
     // We prefer to observe the main chat container to reduce noise
-    // But 'main' might not exist immediately on document_end if loading.
+    // but we fall back to body if main isn't ready.
     const target = document.querySelector('main') || document.body;
 
     console.log('[Chat Island] Starting observer on:', target.tagName);
 
     observer = new MutationObserver((mutations) => {
-        // We could filter mutations here, but debounce handles the rate limit.
         triggerUpdate();
     });
 
     observer.observe(target, MUTATION_CONFIG);
-
-    // Watch for 'main' appearing if we attached to body initially?
-    // For simplicity, body observation covers everything but is noisier.
-    // If performance is an issue, we can refine the target later.
 }
 
 // --- Initialization ---
@@ -138,10 +168,9 @@ function init() {
     connectToBackground();
     startObservation();
 
-    // Also periodic check in case mutation observer misses something or extensive DOM replacement
+    // Periodic check in case mutation observer misses something or extensive DOM replacement
     setInterval(() => {
-        // Keep-alive or sync check?
-        // Maybe overkill for T5, but ensures "connection" feels alive.
+        // Keep-alive check could go here
     }, 5000);
 }
 
