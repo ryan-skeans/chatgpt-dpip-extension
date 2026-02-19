@@ -1,0 +1,42 @@
+# Chat Island — Progress Tracker
+# =================================
+# Status Key: [ ] = TODO | [/] = IN PROGRESS | [x] = DONE | [!] = BLOCKED
+
+## PLANNING
+[x] Research Document PiP API constraints
+[x] Research ChatGPT DOM structure (#prompt-textarea)
+[x] Research Svelte 5 + Vite extension bundling
+[x] Research chrome.runtime port messaging
+[x] Write PRD.md
+[x] Write implementation_plan.md
+[x] Write progress.txt
+[ ] User approval on plan
+
+## SPRINT 1 — Foundation
+[x] T1: Scaffold Vite + Svelte 5 project
+[ ] T2: Configure multi-entry `vite.config.ts`
+[ ] T3: Write `manifest.json` (Manifest V3)
+[ ] T4: Background service worker (port hub)
+
+## SPRINT 2 — Content Script (Server)
+[ ] T5: MutationObserver engine + debounce
+[ ] T6: React bridge (textarea value injection)
+[ ] T7: CSS variable scraper
+[ ] T8: DPiP window launcher
+
+## SPRINT 3 — PiP Window (Client)
+[ ] T9: Svelte 5 app shell
+[ ] T10: Chat feed component (streaming)
+[ ] T11: Input component + keyboard logic
+[ ] T12: Theme injection + sync
+[ ] T13: Zombie state UI
+
+## SPRINT 4 — Integration
+[ ] T14: End-to-end message flow
+[ ] T15: Lifecycle edge cases
+[ ] T16: Memory profiling & optimization
+
+## NOTES
+# ----------------------------------
+# 2026-02-18: Project initialized. Plan awaiting user approval.
+# 2026-02-18: T1 completed. Scaffolded Vite + Svelte 5 project.
