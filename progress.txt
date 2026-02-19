@@ -26,7 +26,7 @@
 
 ## SPRINT 3 — PiP Window (Client)
 [x] T9: Svelte 5 app shell
-[ ] T10: Chat feed component (streaming)
+[x] T10: Chat feed component (streaming)
 [ ] T11: Input component + keyboard logic
 [ ] T12: Theme injection + sync
 [ ] T13: Zombie state UI
@@ -49,3 +49,4 @@
 # 2026-02-19: T7 completed. Implemented CSS variable scraper using computedStyleMap and added theme change observer.
 # 2026-02-19: T8 completed. Implemented DPiP window launcher. Added background click listener and content script logic to open the window with basic styles and title.
 # 2026-02-19: T9 completed. Implemented Svelte 5 app shell structure, organized src/pip directory, and updated build config.
+# 2026-02-19: T10 completed. Enhanced ChatFeed component with premium aesthetics, auto-scroll logic, and markdown-like message styling.
