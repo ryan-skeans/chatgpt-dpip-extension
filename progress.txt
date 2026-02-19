@@ -22,7 +22,7 @@
 [x] T5: MutationObserver engine + debounce
 [x] T6: React bridge (textarea value injection)
 [x] T7: CSS variable scraper
-[ ] T8: DPiP window launcher
+[x] T8: DPiP window launcher
 
 ## SPRINT 3 — PiP Window (Client)
 [ ] T9: Svelte 5 app shell
@@ -38,12 +38,13 @@
 
 ## NOTES
 # ----------------------------------
-# 2026-02-18: Project initialized. Plan awaiting user approval.
-# 2026-02-18: T1 completed. Scaffolded Vite + Svelte 5 project.
-# 2026-02-18: T2 completed. Configured multi-entry Vite build with sourcemaps & aliases.
-# 2026-02-18: T3 completed. Created manifest.json compliant with MV3.
-# 2026-02-18: T4 completed. Implemented background service worker for port relay.
-# 2026-02-18: T5 completed. Implemented MutationObserver to scrape chat messages and debounce updates.
+# 2026-02-19: Project initialized. Plan awaiting user approval.
+# 2026-02-19: T1 completed. Scaffolded Vite + Svelte 5 project.
+# 2026-02-19: T2 completed. Configured multi-entry Vite build with sourcemaps & aliases.
+# 2026-02-19: T3 completed. Created manifest.json compliant with MV3.
+# 2026-02-19: T4 completed. Implemented background service worker for port relay.
+# 2026-02-19: T5 completed. Implemented MutationObserver to scrape chat messages and debounce updates.
 
-# 2026-02-18: T6 completed. Implemented React bridge for textarea value injection.
-# 2026-02-18: T7 completed. Implemented CSS variable scraper using computedStyleMap and added theme change observer.
+# 2026-02-19: T6 completed. Implemented React bridge for textarea value injection.
+# 2026-02-19: T7 completed. Implemented CSS variable scraper using computedStyleMap and added theme change observer.
+# 2026-02-19: T8 completed. Implemented DPiP window launcher. Added background click listener and content script logic to open the window with basic styles and title.

@@ -109,3 +109,15 @@ function handlePipConnection(port: chrome.runtime.Port) {
         }
     });
 }
+
+// Global action click listener
+chrome.action.onClicked.addListener((tab) => {
+    if (!tab.id) return;
+    console.log('[Background] Action clicked, attempting to open PiP');
+
+    if (contentPort) {
+        contentPort.postMessage({ type: 'OPEN_PIP' });
+    } else {
+        console.warn('[Background] No content script connected to receive OPEN_PIP');
+    }
+});
